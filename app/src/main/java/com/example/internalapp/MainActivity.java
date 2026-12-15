@@ -16,9 +16,10 @@ import android.widget.TextView;
 
 public class MainActivity extends Activity {
 
-    private static final String[] NAMES = {
+       private static final String[] NAMES = {
         "DVC Consumer Schedule Automation",
-        "IPCL Email management"
+        "IPCL Email management",
+        "RENEW & ADANI Revision"
     };
 
     private static final String[] URLS = {
