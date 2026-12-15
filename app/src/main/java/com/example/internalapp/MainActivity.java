@@ -16,7 +16,7 @@ import android.widget.TextView;
 
 public class MainActivity extends Activity {
 
-       private static final String[] NAMES = {
+    private static final String[] NAMES = {
         "DVC Consumer Schedule Automation",
         "IPCL Email management",
         "RENEW & ADANI Revision"
@@ -24,7 +24,8 @@ public class MainActivity extends Activity {
 
     private static final String[] URLS = {
         "https://script.google.com/a/macros/indiapower.com/s/AKfycbzWl0o98nAqmF8AQJgu4rOWezzVF6vpNErAHg7BVQuMRdrWBX_Foa4rsXAaO9PyI3fJzg/exec",
-        "https://script.google.com/a/macros/indiapower.com/s/AKfycbzf4jUJfLu1j3YvxX9Y80W4S-H86SH1YB4Gm52TdHfBCSJ69knDZ9qtjDgbgEwJn1Js2w/exec"
+        "https://script.google.com/a/macros/indiapower.com/s/AKfycbzf4jUJfLu1j3YvxX9Y80W4S-H86SH1YB4Gm52TdHfBCSJ69knDZ9qtjDgbgEwJn1Js2w/exec",
+        "https://script.google.com/a/macros/indiapower.com/s/AKfycbwj5I3wque5R6ditqY0QX0AsJ66JIQdzd6qDNKK6kbfgTGH8tR9zUNxeZtToSyJgjJfCg/exec"
     };
 
     private WebView web;
@@ -75,19 +76,21 @@ public class MainActivity extends Activity {
     }
 
     private void showMenu() {
-        String[] items = {
-            (current == 0 ? "\u2713 " : "") + NAMES[0],
-            (current == 1 ? "\u2713 " : "") + NAMES[1],
-            "Refresh",
-            "Exit app"
-        };
+        int n = NAMES.length;
+        String[] items = new String[n + 2];
+        for (int i = 0; i < n; i++) {
+            items[i] = (current == i ? "\u2713 " : "") + NAMES[i];
+        }
+        items[n] = "Refresh";
+        items[n + 1] = "Exit app";
+
         new AlertDialog.Builder(this)
                 .setTitle("Menu")
                 .setItems(items, (dialog, which) -> {
-                    if (which == 0 || which == 1) {
+                    if (which < n) {
                         current = which;
                         web.loadUrl(URLS[which]);
-                    } else if (which == 2) {
+                    } else if (which == n) {
                         web.reload();
                     } else {
                         finishAndRemoveTask();
