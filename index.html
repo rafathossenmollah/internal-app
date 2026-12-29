@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPCL Portal</title>
+<style>
+  :root {
+    --bg: #f0f4f9;
+    --card: #ffffff;
+    --text: #12355b;
+    --muted: #5b6b7d;
+    --accent: #1a73e8;
+    --border: #d9e1ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101823;
+      --card: #1a2533;
+      --text: #e8eef6;
+      --muted: #9aa8b8;
+      --accent: #6aa7ff;
+      --border: #2b3a4d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .wrap { width: 100%; max-width: 460px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  a.card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  a.card:active { transform: scale(0.98); }
+  .icon {
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .name { font-size: 16px; font-weight: 600; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .arrow { margin-left: auto; color: var(--muted); font-size: 20px; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IPCL Portal</h1>
+  <p class="sub">Apni kon page-e jete chan?</p>
+
+  <a class="card" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbzWl0o98nAqmF8AQJgu4rOWezzVF6vpNErAHg7BVQuMRdrWBX_Foa4rsXAaO9PyI3fJzg/exec" target="_blank" rel="noopener">
+    <div class="icon">1</div>
+    <div>
+      <div class="name">DVC Consumer Schedule Automation</div>
+      <div class="hint">Schedule draft banan</div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="card" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbzf4jUJfLu1j3YvxX9Y80W4S-H86SH1YB4Gm52TdHfBCSJ69knDZ9qtjDgbgEwJn1Js2w/exec" target="_blank" rel="noopener">
+    <div class="icon">2</div>
+    <div>
+      <div class="name">IPCL Email management</div>
+      <div class="hint">Email-er kaj</div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="card" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbwj5I3wque5R6ditqY0QX0AsJ66JIQdzd6qDNKK6kbfgTGH8tR9zUNxeZtToSyJgjJfCg/exec" target="_blank" rel="noopener">
+    <div class="icon">3</div>
+    <div>
+      <div class="name">RENEW &amp; ADANI Revision</div>
+      <div class="hint">Revision-er kaj</div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+
+  <div class="foot">Prothom bar indiapower.com account diye login korte hobe</div>
+</div>
+</body>
+</html>
