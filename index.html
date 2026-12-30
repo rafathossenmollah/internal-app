@@ -2,106 +2,223 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a56db">
 <title>IPCL Portal</title>
 <style>
   :root {
-    --bg: #f0f4f9;
+    --bg: #eef3fb;
     --card: #ffffff;
-    --text: #12355b;
-    --muted: #5b6b7d;
-    --accent: #1a73e8;
-    --border: #d9e1ea;
+    --text: #0f2742;
+    --muted: #5d6f86;
+    --border: #dbe5f2;
+    --shadow: 0 8px 24px rgba(20, 60, 120, 0.08);
+    --shadow-hover: 0 14px 32px rgba(20, 60, 120, 0.16);
+    --glow1: rgba(26, 115, 232, 0.18);
+    --glow2: rgba(15, 157, 138, 0.14);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #101823;
-      --card: #1a2533;
-      --text: #e8eef6;
-      --muted: #9aa8b8;
-      --accent: #6aa7ff;
-      --border: #2b3a4d;
+      --bg: #0b1320;
+      --card: #131f31;
+      --text: #e9f0fa;
+      --muted: #98a9bf;
+      --border: #243349;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.5);
+      --glow1: rgba(26, 115, 232, 0.22);
+      --glow2: rgba(15, 157, 138, 0.16);
     }
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
   body {
-    margin: 0;
     min-height: 100vh;
-    background: var(--bg);
+    background:
+      radial-gradient(520px 320px at 10% -5%, var(--glow1), transparent 70%),
+      radial-gradient(480px 300px at 100% 5%, var(--glow2), transparent 70%),
+      var(--bg);
     color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: calc(env(safe-area-inset-top, 0px) + 28px) 18px calc(env(safe-area-inset-bottom, 0px) + 24px);
     display: flex;
     justify-content: center;
-    padding: 24px 16px;
   }
-  .wrap { width: 100%; max-width: 460px; }
-  h1 { font-size: 24px; margin: 8px 0 4px; text-align: center; }
-  .sub { text-align: center; color: var(--muted); margin: 0 0 24px; font-size: 14px; }
-  a.card {
+  .wrap { width: 100%; max-width: 480px; }
+
+  .hero { text-align: center; margin-bottom: 28px; }
+  .logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #1a73e8, #0b4fb3);
     display: flex;
     align-items: center;
-    gap: 14px;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(26, 115, 232, 0.35);
+  }
+  .logo svg { width: 34px; height: 34px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.3px; font-weight: 700; }
+  .sub { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 4px 12px;
+  }
+
+  a.card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 16px;
-    margin-bottom: 12px;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
     text-decoration: none;
     color: var(--text);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    overflow: hidden;
   }
-  a.card:active { transform: scale(0.98); }
-  .icon {
-    flex: 0 0 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--accent);
-    color: #fff;
+  a.card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--c);
+  }
+  a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  a.card:active { transform: scale(0.985); }
+
+  .tile {
+    flex: 0 0 56px;
+    height: 56px;
+    border-radius: 17px;
+    background: var(--c);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    font-size: 18px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
   }
-  .name { font-size: 16px; font-weight: 600; }
-  .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .arrow { margin-left: auto; color: var(--muted); font-size: 20px; }
-  .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+  .tile svg {
+    width: 28px;
+    height: 28px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .body { min-width: 0; flex: 1; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: var(--c);
+    border: 1px solid var(--c);
+    margin-bottom: 7px;
+  }
+  .name { font-size: 17px; font-weight: 650; line-height: 1.3; }
+  .desc { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .chev {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    stroke: var(--muted);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 26px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  .foot svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--muted);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: 0 0 auto;
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>IPCL Portal</h1>
-  <p class="sub">Apni kon page-e jete chan?</p>
 
-  <a class="card" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbzWl0o98nAqmF8AQJgu4rOWezzVF6vpNErAHg7BVQuMRdrWBX_Foa4rsXAaO9PyI3fJzg/exec" target="_blank" rel="noopener">
-    <div class="icon">1</div>
-    <div>
+  <div class="hero">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z"/></svg>
+    </div>
+    <h1>IPCL Portal</h1>
+    <p class="sub">Choose an application to continue</p>
+  </div>
+
+  <div class="section-label">Applications</div>
+
+  <a class="card" style="--c:#1a73e8" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbzWl0o98nAqmF8AQJgu4rOWezzVF6vpNErAHg7BVQuMRdrWBX_Foa4rsXAaO9PyI3fJzg/exec" target="_blank" rel="noopener">
+    <div class="tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    </div>
+    <div class="body">
+      <span class="tag">SCHEDULE</span>
       <div class="name">DVC Consumer Schedule Automation</div>
-      <div class="hint">Schedule draft banan</div>
+      <div class="desc">Daily schedule drafts and automation</div>
     </div>
-    <div class="arrow">›</div>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </a>
 
-  <a class="card" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbzf4jUJfLu1j3YvxX9Y80W4S-H86SH1YB4Gm52TdHfBCSJ69knDZ9qtjDgbgEwJn1Js2w/exec" target="_blank" rel="noopener">
-    <div class="icon">2</div>
-    <div>
-      <div class="name">IPCL Email management</div>
-      <div class="hint">Email-er kaj</div>
+  <a class="card" style="--c:#0f9d8a" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbzf4jUJfLu1j3YvxX9Y80W4S-H86SH1YB4Gm52TdHfBCSJ69knDZ9qtjDgbgEwJn1Js2w/exec" target="_blank" rel="noopener">
+    <div class="tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
     </div>
-    <div class="arrow">›</div>
+    <div class="body">
+      <span class="tag">EMAIL</span>
+      <div class="name">IPCL Email Management</div>
+      <div class="desc">Manage and organise email workflows</div>
+    </div>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </a>
 
-  <a class="card" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbwj5I3wque5R6ditqY0QX0AsJ66JIQdzd6qDNKK6kbfgTGH8tR9zUNxeZtToSyJgjJfCg/exec" target="_blank" rel="noopener">
-    <div class="icon">3</div>
-    <div>
+  <a class="card" style="--c:#e8801a" href="https://script.google.com/a/macros/indiapower.com/s/AKfycbwj5I3wque5R6ditqY0QX0AsJ66JIQdzd6qDNKK6kbfgTGH8tR9zUNxeZtToSyJgjJfCg/exec" target="_blank" rel="noopener">
+    <div class="tile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+    </div>
+    <div class="body">
+      <span class="tag">REVISION</span>
       <div class="name">RENEW &amp; ADANI Revision</div>
-      <div class="hint">Revision-er kaj</div>
+      <div class="desc">Track and manage schedule revisions</div>
     </div>
-    <div class="arrow">›</div>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </a>
 
-  <div class="foot">Prothom bar indiapower.com account diye login korte hobe</div>
+  <div class="foot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span>Sign in with your indiapower.com account when prompted</span>
+  </div>
+
 </div>
 </body>
 </html>
